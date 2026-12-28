@@ -6,7 +6,7 @@ namespace ABS.Accounts.Application.Interfaces.API.V1
 {
     public interface IAccountsFacade
     {
-        Task<AppResponse<Account>> GetAllAsync(CancellationToken cancellationToken = default);
+        Task<AppResponse<IEnumerable<Account>>> GetAllAsync(CancellationToken cancellationToken = default);
         Task<AppResponse<Account>> GetAsync(
             Guid id,
             CancellationToken cancellationToken = default);
