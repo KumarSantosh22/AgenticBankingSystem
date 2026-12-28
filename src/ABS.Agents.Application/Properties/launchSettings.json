@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ABS.Agents.Application": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

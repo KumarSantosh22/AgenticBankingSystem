@@ -1,0 +1,60 @@
+
+using AgenticBankingSystem.AppHost;
+
+var builder = DistributedApplication.CreateBuilder(args);
+
+#region Redis and Postgres
+var redis = builder.AddRedis("redis")
+            .WithDataVolume();
+
+var postgresUser = builder.AddParameter(
+    Constants.Parameters.PostgresUser,
+    secret: false);
+
+var postgresPassword = builder.AddParameter(
+    Constants.Parameters.PostgresPassword,
+    secret: true);
+
+var postgres = builder.AddPostgres("postgres")
+    .WithUserName(postgresUser)
+    .WithPassword(postgresPassword)
+    .WithHostPort(64064)
+    .WithDataVolume();
+
+var accountsDb = postgres.AddDatabase(Constants.Databases.AccountsDb);
+var transactionsDb = postgres.AddDatabase(Constants.Databases.TransactionsDb);
+var servicesDb = postgres.AddDatabase(Constants.Databases.ServicesDb);
+var agentsDb = postgres.AddDatabase(Constants.Databases.AgentsDb);
+
+#endregion
+
+
+builder.AddDotnetProject(Constants.Projects.ABS_Accounts_API,
+    Constants.ProjectsReferencePaths.ABS_Accounts_API)
+        .WithReference(accountsDb)
+        .WithReference(redis)
+        .WaitFor(accountsDb)
+        .WaitFor(redis);
+
+builder.AddDotnetProject(Constants.Projects.ABS_Agents_API,
+    Constants.ProjectsReferencePaths.ABS_Agents_API)
+        .WithReference(agentsDb)
+        .WithReference(redis)
+        .WaitFor(agentsDb)
+        .WaitFor(redis);
+
+builder.AddDotnetProject(Constants.Projects.ABS_Services_API,
+    Constants.ProjectsReferencePaths.ABS_Services_API)
+        .WithReference(servicesDb)
+        .WithReference(redis)
+        .WaitFor(servicesDb)
+        .WaitFor(redis);
+
+builder.AddDotnetProject(Constants.Projects.ABS_Transactions_API,
+    Constants.ProjectsReferencePaths.ABS_Transactions_API)
+        .WithReference(transactionsDb)
+        .WithReference(redis)
+        .WaitFor(transactionsDb)
+        .WaitFor(redis);
+
+builder.Build().Run();

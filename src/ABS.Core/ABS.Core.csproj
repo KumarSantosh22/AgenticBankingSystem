@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="App.Repository.Npgsql" Version="1.0.0" />
+    <PackageReference Include="Aspire.Npgsql" Version="17.0.2" />
+    <PackageReference Include="Aspire.Npgsql.EntityFrameworkCore.PostgreSQL" Version="17.0.2" />
+    <PackageReference Include="Aspire.StackExchange.Redis" Version="17.0.2" />
+    <PackageReference Include="Aspire.StackExchange.Redis.DistributedCaching" Version="17.0.2" />
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
+    <PackageReference Include="Santosh.App.Core" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>

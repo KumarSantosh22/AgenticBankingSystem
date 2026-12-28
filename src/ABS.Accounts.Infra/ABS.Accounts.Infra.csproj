@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="MappingExtentions\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ABS.Accounts.Application\ABS.Accounts.Application.csproj" />
+    <ProjectReference Include="..\ABS.Agents.Application\ABS.Agents.Application.csproj" />
+  </ItemGroup>
+
+</Project>

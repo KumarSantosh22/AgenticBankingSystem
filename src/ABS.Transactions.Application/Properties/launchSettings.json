@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ABS.Transactions.Application": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+@ABS.Accounts.API_HostAddress = http://localhost:5124
+
+GET {{ABS.Accounts.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

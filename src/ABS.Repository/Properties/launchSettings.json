@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ABS.Repository": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

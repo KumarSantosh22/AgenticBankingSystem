@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ABS.Agents.Infra": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<Solution>
+  <Folder Name="/db/">
+    <Project Path="../db/ABS.DB/ABS.DB.csproj" Id="6c3ff5b3-6f8f-482b-b9b9-0d88e1a961c2" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="../.gitignore" />
+    <File Path="../README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="ABS.Core/ABS.Core.csproj" />
+    <Project Path="AgenticBankingSystem.AppHost/AgenticBankingSystem.AppHost.csproj" />
+    <Project Path="AgenticBankingSystem.ServiceDefaults/AgenticBankingSystem.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/ABS.Accounts/">
+    <Project Path="ABS.Accounts.API/ABS.Accounts.API.csproj" />
+    <Project Path="ABS.Accounts.Application/ABS.Accounts.Application.csproj" Id="ed6b3640-80b1-4984-9372-9537ad8e36db" />
+    <Project Path="ABS.Accounts.Domain/ABS.Accounts.Domain.csproj" Id="c492f8b7-9d1f-4512-8769-2cd232d23f72" />
+    <Project Path="ABS.Accounts.Infra/ABS.Accounts.Infra.csproj" Id="7343aa07-e53f-438b-b071-acbc7212c184" />
+  </Folder>
+  <Folder Name="/src/Services/ABS.Agents/">
+    <Project Path="ABS.Agents.API/ABS.Agents.API.csproj" />
+    <Project Path="ABS.Agents.Application/ABS.Agents.Application.csproj" Id="692accf1-ff98-47c5-afd1-c6a898913916" />
+    <Project Path="ABS.Agents.Domain/ABS.Agents.Domain.csproj" Id="737608ca-6162-4af2-8e11-467fd13a88ed" />
+    <Project Path="ABS.Agents.Infra/ABS.Agents.Infra.csproj" Id="b5f53ec6-0c62-4cf3-92d5-58ebb4670e93" />
+  </Folder>
+  <Folder Name="/src/Services/ABS.Services/">
+    <Project Path="ABS.Services.API/ABS.Services.API.csproj" />
+    <Project Path="ABS.Services.Application/ABS.Services.Application.csproj" Id="e928e6b4-5473-4b94-938d-24cb6f2f126b" />
+    <Project Path="ABS.Services.Domain/ABS.Services.Domain.csproj" />
+    <Project Path="ABS.Services.Infra/ABS.Services.Infra.csproj" Id="ddac45b7-b2e6-447e-84d1-9fe08c8301ce" />
+  </Folder>
+  <Folder Name="/src/Services/ABS.Transactions/">
+    <Project Path="ABS.Transactions.API/ABS.Transactions.API.csproj" />
+    <Project Path="ABS.Transactions.Application/ABS.Transactions.Application.csproj" Id="61749fdf-d33c-4cf6-9881-d9f548fbca28" />
+    <Project Path="ABS.Transactions.Domain/ABS.Transactions.Domain.csproj" Id="627efad3-41cb-44bf-8cb4-ce1867cbfaad" />
+    <Project Path="ABS.Transactions.Infra/ABS.Transactions.Infra.csproj" Id="8070a5a8-8e10-4b50-be11-86f2bdce5efd" />
+  </Folder>
+</Solution>
