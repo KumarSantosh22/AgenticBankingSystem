@@ -1,0 +1,9 @@
+{
+  "inputs": [],
+  "servers": {
+    "abs-accounts-mcp": {
+      "type": "http",
+      "url": "https://localhost:7239/mcp"
+    }
+  }
+}

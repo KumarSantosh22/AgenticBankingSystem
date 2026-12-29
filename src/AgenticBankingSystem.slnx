@@ -4,12 +4,17 @@
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="../.gitignore" />
+    <File Path="../.mcp.json" />
     <File Path="../README.md" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="ABS.Core/ABS.Core.csproj" />
     <Project Path="AgenticBankingSystem.AppHost/AgenticBankingSystem.AppHost.csproj" />
     <Project Path="AgenticBankingSystem.ServiceDefaults/AgenticBankingSystem.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/McpServers/">
+    <Project Path="McpServers/ABS.McpServers.Accounts/ABS.McpServers.Accounts.csproj" Id="e1a4a1c9-ef92-45cf-89c9-276df87869d5" />
+    <Project Path="McpServers/ABS.McpServers.Transactions/ABS.McpServers.Transactions.csproj" Id="b92f4d03-f8f0-4bb3-879c-be227f8d9ff9" />
   </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/ABS.Accounts/">

@@ -29,7 +29,7 @@ var agentsDb = postgres.AddDatabase(Constants.Databases.AgentsDb);
 #endregion
 
 
-builder.AddDotnetProject(Constants.Projects.ABS_Accounts_API,
+var accountsApi = builder.AddDotnetProject(Constants.Projects.ABS_Accounts_API,
     Constants.ProjectsReferencePaths.ABS_Accounts_API)
         .WithReference(accountsDb)
         .WithReference(redis)
@@ -56,5 +56,12 @@ builder.AddDotnetProject(Constants.Projects.ABS_Transactions_API,
         .WithReference(redis)
         .WaitFor(transactionsDb)
         .WaitFor(redis);
+
+var accountsMcp = builder.AddDotnetProject(
+    Constants.Projects.ABS_Accounts_MCP,
+    Constants.ProjectsReferencePaths.ABS_Accounts_MCP)
+        .WithHttpEndpoint(name: "http")
+        .WithReference(accountsApi)
+        .WaitFor(accountsApi);
 
 builder.Build().Run();

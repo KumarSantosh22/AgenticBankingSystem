@@ -18,6 +18,7 @@
             public const string ABS_Agents_API = "abs-agents-api";
             public const string ABS_Services_API = "abs-services-api";
             public const string ABS_Transactions_API = "abs-transactions-api";
+            public const string ABS_Accounts_MCP = "abs-accounts-mcp";
         }
 
         public static class ProjectsReferencePaths
@@ -27,6 +28,7 @@
             public const string ABS_Agents_API = @"..\ABS.Agents.API\ABS.Agents.API.csproj";
             public const string ABS_Services_API = @"..\ABS.Services.API\ABS.Services.API.csproj";
             public const string ABS_Transactions_API = @"..\ABS.Transactions.API\ABS.Transactions.API.csproj";
+            public const string ABS_Accounts_MCP = @"..\McpServers\ABS.McpServers.Accounts\ABS.McpServers.Accounts.csproj";
         }
 
         public static class Parameters
