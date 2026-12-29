@@ -1,12 +1,26 @@
+using ABS.Agents.Infra;
+using App.Core.Extentions;
+using Microsoft.OpenApi;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+builder.Services.AddAgentsDependencies(builder.Configuration);
 
-// Add services to the container.
-
+#region API, Versioning & Swagger
+builder.Services.AddAspApiVersioning();
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+builder.Services.AddSwagger(
+    "v1",
+    new OpenApiInfo
+    {
+        Title = "ABS Accounts API",
+        Version = "v1",
+        Description = "Account Management API"
+    },
+    null);
+#endregion
 
 var app = builder.Build();
 
@@ -15,7 +29,7 @@ app.MapDefaultEndpoints();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
 }
 
 app.UseHttpsRedirection();
