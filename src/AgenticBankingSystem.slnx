@@ -2,9 +2,12 @@
   <Folder Name="/db/">
     <Project Path="../db/ABS.DB/ABS.DB.csproj" Id="6c3ff5b3-6f8f-482b-b9b9-0d88e1a961c2" />
   </Folder>
+  <Folder Name="/deployments/" />
+  <Folder Name="/docs/" />
   <Folder Name="/Solution Items/">
     <File Path="../.gitignore" />
     <File Path="../.mcp.json" />
+    <File Path="../LICENSE" />
     <File Path="../README.md" />
   </Folder>
   <Folder Name="/src/">
@@ -41,4 +44,5 @@
     <Project Path="ABS.Transactions.Domain/ABS.Transactions.Domain.csproj" Id="627efad3-41cb-44bf-8cb4-ce1867cbfaad" />
     <Project Path="ABS.Transactions.Infra/ABS.Transactions.Infra.csproj" Id="8070a5a8-8e10-4b50-be11-86f2bdce5efd" />
   </Folder>
+  <Folder Name="/tests/" />
 </Solution>
