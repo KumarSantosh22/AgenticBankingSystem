@@ -30,9 +30,9 @@ builder.Services.AddSwagger(
     "v1",
     new OpenApiInfo
     {
-        Title = "ABS Agents API",
+        Title = "ABS Accounts API",
         Version = "v1",
-        Description = "Applied AI Chatbot API for ABS"
+        Description = "API for managing banking accounts"
     },
     null);
 #endregion
