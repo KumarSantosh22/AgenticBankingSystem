@@ -1,0 +1,66 @@
+INSERT INTO public.transactions (
+	id,
+	account_id,
+	amount,
+	currency,
+	transaction_type,
+	status,
+	description,
+	transaction_date,
+	created_by,
+	created_at,
+	modified_by,
+	modified_at,
+	is_deleted,
+	deleted_on
+)
+VALUES
+	(
+		'10000000-0000-0000-0000-000000000001',
+		'11111111-1111-1111-1111-111111111111',
+		125.50,
+		'USD',
+		'Debit',
+		'Completed',
+		'Grocery store purchase',
+		'2026-12-01 10:15:00',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		FALSE,
+		NULL
+	),
+	(
+		'10000000-0000-0000-0000-000000000002',
+		'11111111-1111-1111-1111-111111111111',
+		2500.00,
+		'USD',
+		'Credit',
+		'Completed',
+		'Payroll deposit',
+		'2026-12-05 09:00:00',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		FALSE,
+		NULL
+	),
+	(
+		'10000000-0000-0000-0000-000000000003',
+		'11111111-1111-1111-1111-111111111111',
+		49.99,
+		'USD',
+		'Debit',
+		'Pending',
+		'Streaming subscription',
+		'2026-12-10 12:30:00',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		'system',
+		NOW() AT TIME ZONE 'UTC',
+		FALSE,
+		NULL
+	)
+ON CONFLICT (id) DO NOTHING;
