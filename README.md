@@ -49,43 +49,34 @@ The solution follows a layered microservices architecture.
 flowchart TD
     User["User"]
     AgentsAPI["ABS.Agents.API"]
-    Application["ABS.Agents.Application"]
-    Agent["AccountsAgent"]
+    Coordinator["CoordinatorAgent"]
     Gemini["Google Gemini"]
-    Function["Function Invoking"]
-    MCP["ABS.McpServers.Accounts"]
-    Tools["AccountsTools"]
-    Client["AccountsApiClient"]
-    AccountsAPI["ABS.Accounts.API"]
-    Domain["ABS.Accounts.Domain"]
-    Infra["ABS.Accounts.Infra"]
+    AccountsAgent["AccountsAgent"]
+    TransactionsAgent["TransactionsAgent"]
+    ServicesAgent["ServicesAgent"]
+    AccountsMCP["Accounts MCP"]
+    TransactionsMCP["Transactions MCP"]
+    ServicesMCP["Services MCP"]
 
     User --> AgentsAPI
-    AgentsAPI --> Application
-    AgentsAPI --> Agent
-    Agent <--> Gemini
-    Agent --> Function
-    Function --> MCP
-    MCP --> Tools
-    Tools --> Client
-    Client --> AccountsAPI
-    AccountsAPI --> Domain
-    AccountsAPI --> Infra
+    AgentsAPI --> Coordinator
+    Coordinator <--> Gemini
+    Coordinator --> AccountsAgent
+    Coordinator --> TransactionsAgent
+    Coordinator --> ServicesAgent
+    AccountsAgent --> AccountsMCP
+    TransactionsAgent --> TransactionsMCP
+    ServicesAgent --> ServicesMCP
 ```
 
 ### Request Flow
 
 1. The user sends a natural-language request to `ABS.Agents.API`.
-2. The request is passed to the Accounts Agent.
-3. The agent sends the conversation to Google Gemini.
-4. Gemini determines whether an MCP tool is required.
-5. The function invocation middleware invokes the selected MCP tool.
-6. The Accounts MCP server executes the corresponding tool.
-7. The MCP server communicates with `ABS.Accounts.API` through HTTP.
-8. The Accounts API processes the request and returns the result.
-9. The agent provides the tool result to Gemini.
-10. Gemini generates a natural-language response.
-11. The API returns the response to the user.
+2. The chat facade passes the request to `CoordinatorAgent`.
+3. The coordinator uses Google Gemini to select the relevant specialist agent or agents.
+4. Each specialist uses only its own domain's MCP tools and returns its findings.
+5. The coordinator combines the specialist results into a response.
+6. The API returns the response to the user.
 
 ## Project Structure
 
@@ -112,6 +103,9 @@ AgenticBankingSystem/
 │   ├── ABS.Agents.Infra/
 │   ├── ABS.Core/   
 │   ├── ABS.Services.API/
+│   ├── ABS.Services.Application/
+│   ├── ABS.Services.Domain/
+│   ├── ABS.Services.Infra/
 │   ├── McpServers/
 │   │   └── ABS.McpServers.Accounts/
 │   ├── AgenticBankingSystem.AppHost/
@@ -271,7 +265,38 @@ Example:
 }
 ```
 
-Do not commit API keys, database passwords, or other secrets to source control.
+Do not commit API keys, database passwords, or other secrets to source control. Configure the database utility's base connection string in the `ABS_DB_CONNECTION_STRING` environment variable. The utility replaces its database name with each configured database name as it iterates.
+
+```powershell
+$env:ABS_DB_CONNECTION_STRING = "Host=localhost;Port=64064;Username=postgres;Password=<your-password>;Database=accountsdb"
+dotnet run --project db/ABS.DB
+```
+
+The database utility iterates the configured database list and applies all actions (schema scripts and seeds) to each database by default:
+
+Use `--action scripts` or `--action seeds` to run only one action; `--action all` explicitly runs both. The utility updates the connection string's database name for each configured database. Database names and their filename prefixes are maintained in `DatabaseConstants`; add SQL files using the pattern `{prefix}_0001_{file_name}.sql` (for example, `accounts_0001_init_accounts.sql` for `accountsdb`), incrementing the number for each additional file. Each database records completed files in its `public.database_script_history` table, so successfully applied files are skipped on subsequent runs.
+
+### Services API
+
+The version 1 service catalog is available at `/api/v1/services` and supports:
+
+- `GET /api/v1/services` and `GET /api/v1/services/{id}`
+- `POST /api/v1/services`
+- `PUT /api/v1/services/{id}` (the route ID must match the request ID)
+- `DELETE /api/v1/services/{id}`
+
+Service requests include `name`, `category`, `monthlyFee`, `currency`, and `isActive`; `description` is optional. The service schema and sample catalog entries are initialized by the database utility for `servicesdb`.
+
+### Transactions API
+
+The version 1 API is available at `/api/v1/transactions` and supports:
+
+- `GET /api/v1/transactions` and `GET /api/v1/transactions/{id}`
+- `POST /api/v1/transactions`
+- `PUT /api/v1/transactions/{id}` (the route ID must match the request ID)
+- `DELETE /api/v1/transactions/{id}`
+
+Transaction requests include `accountId`, `amount`, `currency`, `transactionType`, `status`, and `transactionDate`; `description` is optional.
 
 ## Running the Application
 
@@ -307,33 +332,17 @@ Aspire will orchestrate the configured services and expose the dashboard.
 
 ## MCP Integration
 
-The Accounts MCP server exposes banking operations as tools.
+The Accounts, Transactions, and Services MCP servers expose their APIs as read-only tools to AI agents. Each server uses the stateless Streamable HTTP transport at `/mcp`, calls its corresponding API through service discovery, and is registered with the Aspire AppHost.
 
-### MCP Endpoint
+Available tools include:
 
-```text
-/mcp
-```
+| MCP server | Tools |
+|---|---|
+| Accounts | `get_accounts_info(accountId)` |
+| Transactions | `get_transactions()`, `get_transaction_info(transactionId)` |
+| Services | `get_services()`, `get_service_info(serviceId)` |
 
-### Example Tool
-
-Tool name:
-
-```text
-get_accounts_info
-```
-
-Example arguments:
-
-```json
-{
-  "accountId": "11111111-1111-1111-1111-111111111111"
-}
-```
-
-The MCP server forwards the request to the Accounts API and returns the result to the AI agent.
-
-Additional MCP tools can be introduced as banking capabilities expand.
+`CoordinatorAgent` delegates account, transaction, and service questions to `AccountsAgent`, `TransactionsAgent`, and `ServicesAgent`, respectively. Each specialist receives only its own MCP tools. For questions spanning multiple domains, the coordinator can call multiple specialists and combine their results. The MCP tools are read-only and call their respective versioned APIs.
 
 ## Adding New Banking Capabilities
 
@@ -385,7 +394,7 @@ Security is especially important for banking applications.
 ## Future Roadmap
 
 - [ ] Complete Accounts microservice.
-- [ ] Complete Transactions microservice.
+- [x] Complete Transactions microservice.
 - [ ] Implement customer management.
 - [ ] Implement reusable MCP client infrastructure.
 - [ ] Introduce additional MCP servers.
