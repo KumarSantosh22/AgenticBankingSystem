@@ -29,6 +29,22 @@ namespace ABS.Agents.Infra
             })
             .AddServiceDiscovery();
 
+            var transactionsMcpBaseUrl = configuration["TransactionsMcp:BaseUrl"]
+                ?? throw new InvalidOperationException("TransactionsMcp:BaseUrl is not configured.");
+            services.AddHttpClient("TransactionsMcp", client =>
+            {
+                client.BaseAddress = new Uri(transactionsMcpBaseUrl);
+            })
+            .AddServiceDiscovery();
+
+            var servicesMcpBaseUrl = configuration["ServicesMcp:BaseUrl"]
+                ?? throw new InvalidOperationException("ServicesMcp:BaseUrl is not configured.");
+            services.AddHttpClient("ServicesMcp", client =>
+            {
+                client.BaseAddress = new Uri(servicesMcpBaseUrl);
+            })
+            .AddServiceDiscovery();
+
             //// OpenAI configuration
             //var model = configuration["OpenAI:Model"]
             //    ?? "gpt-4.1-mini";
@@ -75,6 +91,14 @@ namespace ABS.Agents.Infra
 
             services.AddHostedService<AccountsMcpConnection>(
                 provider => provider.GetRequiredService<AccountsMcpConnection>());
+
+            services.AddSingleton<TransactionsMcpConnection>();
+            services.AddHostedService<TransactionsMcpConnection>(
+                provider => provider.GetRequiredService<TransactionsMcpConnection>());
+
+            services.AddSingleton<ServicesMcpConnection>();
+            services.AddHostedService<ServicesMcpConnection>(
+                provider => provider.GetRequiredService<ServicesMcpConnection>());
 
             // Agents
             services.AddTransient<IAccountsAgent, AccountsAgent>();

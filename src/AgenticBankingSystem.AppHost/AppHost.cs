@@ -36,14 +36,14 @@ var accountsApi = builder.AddDotnetProject(Constants.Projects.ABS_Accounts_API,
         .WaitFor(accountsDb)
         .WaitFor(redis);
 
-builder.AddDotnetProject(Constants.Projects.ABS_Services_API,
+var servicesApi = builder.AddDotnetProject(Constants.Projects.ABS_Services_API,
     Constants.ProjectsReferencePaths.ABS_Services_API)
         .WithReference(servicesDb)
         .WithReference(redis)
         .WaitFor(servicesDb)
         .WaitFor(redis);
 
-builder.AddDotnetProject(Constants.Projects.ABS_Transactions_API,
+var transactionsApi = builder.AddDotnetProject(Constants.Projects.ABS_Transactions_API,
     Constants.ProjectsReferencePaths.ABS_Transactions_API)
         .WithReference(transactionsDb)
         .WithReference(redis)
@@ -57,13 +57,31 @@ var accountsMcp = builder.AddDotnetProject(
         .WithReference(accountsApi)
         .WaitFor(accountsApi);
 
+var transactionsMcp = builder.AddDotnetProject(
+    Constants.Projects.ABS_Transactions_MCP,
+    Constants.ProjectsReferencePaths.ABS_Transactions_MCP)
+        .WithHttpEndpoint(name: "http")
+        .WithReference(transactionsApi)
+        .WaitFor(transactionsApi);
+
+var servicesMcp = builder.AddDotnetProject(
+    Constants.Projects.ABS_Services_MCP,
+    Constants.ProjectsReferencePaths.ABS_Services_MCP)
+        .WithHttpEndpoint(name: "http")
+        .WithReference(servicesApi)
+        .WaitFor(servicesApi);
+
 builder.AddDotnetProject(Constants.Projects.ABS_Agents_API,
     Constants.ProjectsReferencePaths.ABS_Agents_API)
         .WithReference(agentsDb)
         .WithReference(redis)
         .WithReference(accountsMcp)
+        .WithReference(transactionsMcp)
+        .WithReference(servicesMcp)
         .WaitFor(agentsDb)
         .WaitFor(redis)
-        .WaitFor(accountsMcp);
+        .WaitFor(accountsMcp)
+        .WaitFor(transactionsMcp)
+        .WaitFor(servicesMcp);
 
 builder.Build().Run();
