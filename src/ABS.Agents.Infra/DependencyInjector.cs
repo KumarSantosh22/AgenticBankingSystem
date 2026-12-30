@@ -102,6 +102,9 @@ namespace ABS.Agents.Infra
 
             // Agents
             services.AddTransient<IAccountsAgent, AccountsAgent>();
+            services.AddTransient<ITransactionsAgent, TransactionsAgent>();
+            services.AddTransient<IServicesAgent, ServicesAgent>();
+            services.AddTransient<ICoordinatorAgent, CoordinatorAgent>();
 
             // Facades
             services.AddTransient<IChatsFacade, ChatsFacade>();

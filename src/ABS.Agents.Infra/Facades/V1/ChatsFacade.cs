@@ -6,14 +6,16 @@ namespace ABS.Agents.Infra.Facades.V1
 {
     public class ChatsFacade : IChatsFacade
     {
-        private readonly IAccountsAgent _accountsAgent;
-        public ChatsFacade(IAccountsAgent accountsAgent)
+        private readonly ICoordinatorAgent _coordinatorAgent;
+
+        public ChatsFacade(ICoordinatorAgent coordinatorAgent)
         {
-            _accountsAgent = accountsAgent;
+            _coordinatorAgent = coordinatorAgent;
         }
+
         public async Task<ChatResponse> AskAsync(ChatRequest request, CancellationToken cancellationToken = default)
         {
-            var responseMessage = await _accountsAgent.ExecuteAsync(request.Message, cancellationToken);
+            var responseMessage = await _coordinatorAgent.ExecuteAsync(request.Message, cancellationToken);
 
             return new ChatResponse()
             {
