@@ -9,15 +9,21 @@ namespace ABS.Agents.Infra.Agents
     {
         private readonly IChatClient _chatClient;
         private readonly AccountsMcpConnection _accountsMcp;
+        private readonly TransactionsMcpConnection _transactionsMcp;
+        private readonly ServicesMcpConnection _servicesMcp;
         private readonly ILogger<AccountsAgent> _logger;
 
         public AccountsAgent(
-            IChatClient chatClient, 
-            AccountsMcpConnection accountsMcp, 
+            IChatClient chatClient,
+            AccountsMcpConnection accountsMcp,
+            TransactionsMcpConnection transactionsMcp,
+            ServicesMcpConnection servicesMcp,
             ILogger<AccountsAgent> logger)
         {
             _chatClient = chatClient;
             _accountsMcp = accountsMcp;
+            _transactionsMcp = transactionsMcp;
+            _servicesMcp = servicesMcp;
             _logger = logger;
         }
 
@@ -33,12 +39,10 @@ namespace ABS.Agents.Infra.Agents
                 """
                 You are an AI banking assistant.
 
-                Use the available Accounts MCP tools when account
-                information is required.
+                Use the available Accounts, Transactions, and Services MCP tools when banking information is required.
 
-                Do not invent account information.
-                If a required tool parameter is missing, ask the user
-                for the required information.
+                Do not invent banking information or claim that a transaction has been initiated. These tools provide read-only information.
+                If a required tool parameter is missing, ask the user for the required information.
                 """),
 
             new(ChatRole.User, prompt)
@@ -46,7 +50,7 @@ namespace ABS.Agents.Infra.Agents
 
             var options = new ChatOptions
             {
-                Tools = [.. _accountsMcp.Tools]
+                Tools = [.. _accountsMcp.Tools, .. _transactionsMcp.Tools, .. _servicesMcp.Tools]
             };
 
             var response = await _chatClient.GetResponseAsync(

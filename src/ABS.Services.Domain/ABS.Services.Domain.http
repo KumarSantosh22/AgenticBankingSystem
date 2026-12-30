@@ -1,6 +1,0 @@
-@ABS.Services.Domain_HostAddress = http://localhost:5090
-
-GET {{ABS.Services.Domain_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

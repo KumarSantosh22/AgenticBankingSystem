@@ -21,6 +21,8 @@
     <ProjectReference Include="..\ABS.Services.API\ABS.Services.API.csproj" />
     <ProjectReference Include="..\ABS.Services.Domain\ABS.Services.Domain.csproj" />
     <ProjectReference Include="..\ABS.Transactions.API\ABS.Transactions.API.csproj" />
+    <ProjectReference Include="..\McpServers\ABS.McpServers.Transactions\ABS.McpServers.Transactions.csproj" />
+    <ProjectReference Include="..\McpServers\ABS.McpServers.Services\ABS.McpServers.Services.csproj" />
   </ItemGroup>
 
 </Project>

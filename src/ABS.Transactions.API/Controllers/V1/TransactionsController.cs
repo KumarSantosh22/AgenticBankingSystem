@@ -1,43 +1,64 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+﻿using ABS.Core.Models.Transactions;
+using ABS.Transactions.Application.Interfaces.API.V1;
+using App.Core.AppResponse;
+using Asp.Versioning;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ABS.Transactions.API.Controllers.V1
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [ApiVersion(1.0)]
+    [Route("api/v{version:apiVersion}/[controller]")]
     public class TransactionsController : ControllerBase
     {
-        // GET: api/<TransactionsController>
+        private readonly ITransactionsFacade _facade;
+
+        public TransactionsController(ITransactionsFacade facade)
+        {
+            _facade = facade;
+        }
+
         [HttpGet]
-        public IEnumerable<string> Get()
+        public async Task<IActionResult> Get(CancellationToken cancellationToken)
         {
-            return new string[] { "value1", "value2" };
+            var response = await _facade.GetAllAsync(cancellationToken);
+            return response.ToActionResult();
         }
 
-        // GET api/<TransactionsController>/5
         [HttpGet("{id}")]
-        public string Get(int id)
+        public async Task<IActionResult> Get(Guid id, CancellationToken cancellationToken)
         {
-            return "value";
+            var response = await _facade.GetAsync(id, cancellationToken);
+            return response.ToActionResult();
         }
 
-        // POST api/<TransactionsController>
         [HttpPost]
-        public void Post([FromBody] string value)
+        public async Task<IActionResult> Post(
+            [FromBody] TransactionRequest request,
+            CancellationToken cancellationToken)
         {
+            var response = await _facade.AddAsync(request, cancellationToken);
+            return response.ToActionResult();
         }
 
-        // PUT api/<TransactionsController>/5
         [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        public async Task<IActionResult> Put(
+            Guid id,
+            [FromBody] TransactionRequest request,
+            CancellationToken cancellationToken)
         {
+            if (request == null || !id.Equals(request.Id))
+                return BadRequest();
+
+            var response = await _facade.UpdateAsync(request, cancellationToken);
+            return response.ToActionResult();
         }
 
-        // DELETE api/<TransactionsController>/5
         [HttpDelete("{id}")]
-        public void Delete(int id)
+        public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
+            var response = await _facade.DeleteAsync(id, cancellationToken);
+            return response.ToActionResult();
         }
     }
 }

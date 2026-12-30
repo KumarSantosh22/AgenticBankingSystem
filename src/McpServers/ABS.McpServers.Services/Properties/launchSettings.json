@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ABS.McpServers.Services": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

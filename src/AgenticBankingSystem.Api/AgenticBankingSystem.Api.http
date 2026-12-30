@@ -1,6 +1,0 @@
-@AgenticBankingSystem.Api_HostAddress = http://localhost:5272
-
-GET {{AgenticBankingSystem.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
